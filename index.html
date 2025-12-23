@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Electricity Bill Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Electricity Bill Calculator</h2>
+
+    <input type="number" id="units" placeholder="Enter Units Consumed">
+    <button onclick="calculateBill()">Calculate Bill</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculateBill() {
+    let units = document.getElementById("units").value;
+    let bill = 0;
+
+    if (units === "" || units < 0) {
+        document.getElementById("result").innerHTML = "Please enter valid units";
+        return;
+    }
+
+    units = parseFloat(units);
+
+    // Slab-based calculation
+    if (units <= 100) {
+        bill = units * 1.5;
+    } else if (units <= 200) {
+        bill = (100 * 1.5) + ((units - 100) * 2.5);
+    } else if (units <= 500) {
+        bill = (100 * 1.5) + (100 * 2.5) + ((units - 200) * 4);
+    } else {
+        bill = (100 * 1.5) + (100 * 2.5) + (300 * 4) + ((units - 500) * 6);
+    }
+
+    document.getElementById("result").innerHTML =
+        "Units Consumed: " + units + "<br>Total Bill: ₹ " + bill.toFixed(2);
+}
+</script>
+
+</body>
+</html>
